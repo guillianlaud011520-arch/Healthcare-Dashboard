@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Healthcare Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z"/>
+                        <path d="M12 8v8M8 12h8" stroke-linecap="round"/>
+                    </svg>
+                    <span>MediCare</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Patients</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Appointments</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    <span>Vitals Monitor</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>Messages</span>
+                    <span class="badge">12</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span>Lab Reports</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <span>Billing</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="upgrade-card">
+                    <h4>Need Help?</h4>
+                    <p>Contact our 24/7 support team</p>
+                    <button class="btn-upgrade">Get Support</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                    <div class="page-title">
+                        <h1>Dashboard</h1>
+                        <p>Welcome back, Dr. Sarah Johnson</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" placeholder="Search patients, records..." id="searchInput">
+                    </div>
+                    <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        <span class="notif-dot"></span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+Johnson&background=4f46e5&color=fff" alt="Dr. Sarah Johnson">
+                        <div class="user-info">
+                            <span class="user-name">Dr. Sarah Johnson</span>
+                            <span class="user-role">Cardiologist</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Stats Cards -->
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">Total Patients</p>
+                            <h3 class="stat-value">3,842</h3>
+                            <p class="stat-trend stat-trend-up">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                                +12.5% this month
+                            </p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">Appointments</p>
+                            <h3 class="stat-value">1,259</h3>
+                            <p class="stat-trend stat-trend-up">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                                +8.2% this week
+                            </p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-orange">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">Active Cases</p>
+                            <h3 class="stat-value">847</h3>
+                            <p class="stat-trend stat-trend-down">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+                                -3.1% this week
+                            </p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-purple">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">Revenue</p>
+                            <h3 class="stat-value">$94.2K</h3>
+                            <p class="stat-trend stat-trend-up">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                                +15.3% this month
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Charts Row -->
+                <section class="charts-row">
+                    <div class="chart-card chart-card-large">
+                        <div class="card-header">
+                            <div>
+                                <h3>Patient Admissions Overview</h3>
+                                <p>Monthly patient admission trends</p>
+                            </div>
+                            <div class="card-actions">
+                                <select class="select-control" id="admissionPeriod">
+                                    <option value="6m">Last 6 Months</option>
+                                    <option value="12m">Last 12 Months</option>
+                                    <option value="ytd">Year to Date</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="admissionsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card chart-card-small">
+                        <div class="card-header">
+                            <div>
+                                <h3>Department Distribution</h3>
+                                <p>Patients by department</p>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="departmentChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Vitals & Activity Row -->
+                <section class="vitals-activity-row">
+                    <div class="vitals-card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Today's Vitals Summary</h3>
+                                <p>Real-time patient vitals monitoring</p>
+                            </div>
+                            <span class="status-badge status-live">Live</span>
+                        </div>
+                        <div class="vitals-grid">
+                            <div class="vital-item">
+                                <div class="vital-header">
+                                    <span class="vital-name">Heart Rate</span>
+                                    <span class="vital-status vital-normal">Normal</span>
+                                </div>
+                                <div class="vital-value">72 <span class="vital-unit">bpm</span></div>
+                                <div class="vital-bar">
+                                    <div class="vital-bar-fill" style="width: 60%; background: #10b981;"></div>
+                                </div>
+                            </div>
+                            <div class="vital-item">
+                                <div class="vital-header">
+                                    <span class="vital-name">Blood Pressure</span>
+                                    <span class="vital-status vital-warning">Elevated</span>
+                                </div>
+                                <div class="vital-value">138/85 <span class="vital-unit">mmHg</span></div>
+                                <div class="vital-bar">
+                                    <div class="vital-bar-fill" style="width: 75%; background: #f59e0b;"></div>
+                                </div>
+                            </div>
+                            <div class="vital-item">
+                                <div class="vital-header">
+                                    <span class="vital-name">Oxygen Saturation</span>
+                                    <span class="vital-status vital-normal">Normal</span>
+                                </div>
+                                <div class="vital-value">98 <span class="vital-unit">%SpO₂</span></div>
+                                <div class="vital-bar">
+                                    <div class="vital-bar-fill" style="width: 98%; background: #10b981;"></div>
+                                </div>
+                            </div>
+                            <div class="vital-item">
+                                <div class="vital-header">
+                                    <span class="vital-name">Temperature</span>
+                                    <span class="vital-status vital-normal">Normal</span>
+                                </div>
+                                <div class="vital-value">98.6 <span class="vital-unit">°F</span></div>
+                                <div class="vital-bar">
+                                    <div class="vital-bar-fill" style="width: 50%; background: #10b981;"></div>
+                                </div>
+                            </div>
+                            <div class="vital-item">
+                                <div class="vital-header">
+                                    <span class="vital-name">Respiratory Rate</span>
+                                    <span class="vital-status vital-normal">Normal</span>
+                                </div>
+                                <div class="vital-value">16 <span class="vital-unit">rpm</span></div>
+                                <div class="vital-bar">
+                                    <div class="vital-bar-fill" style="width: 55%; background: #10b981;"></div>
+                                </div>
+                            </div>
+                            <div class="vital-item">
+                                <div class="vital-header">
+                                    <span class="vital-name">Glucose Level</span>
+                                    <span class="vital-status vital-critical">Critical</span>
+                                </div>
+                                <div class="vital-value">185 <span class="vital-unit">mg/dL</span></div>
+                                <div class="vital-bar">
+                                    <div class="vital-bar-fill" style="width: 85%; background: #ef4444;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="activity-card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Recent Activity</h3>
+                                <p>Latest updates and events</p>
+                            </div>
+                        </div>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon activity-icon-blue">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>New patient registered</strong> - John Doe admitted to Cardiology</p>
+                                    <span class="activity-time">10 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon activity-icon-green">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Lab results completed</strong> - Blood panel for Jane Smith</p>
+                                    <span class="activity-time">25 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon activity-icon-orange">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Critical alert</strong> - Glucose level spike detected for Patient #4821</p>
+                                    <span class="activity-time">1 hour ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon activity-icon-purple">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>New message</strong> - Dr. Michael Chen sent a consultation request</p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon activity-icon-blue">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Appointment scheduled</strong> - Follow-up with Robert Wilson at 3:00 PM</p>
+                                    <span class="activity-time">3 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Appointments & Patients Row -->
+                <section class="bottom-row">
+                    <div class="appointments-card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Today's Appointments</h3>
+                                <p>8 scheduled appointments</p>
+                            </div>
+                            <button class="btn-text">View All</button>
+                        </div>
+                        <div class="appointments-list">
+                            <div class="appointment-item">
+                                <div class="appointment-time">
+                                    <span class="time">09:00</span>
+                                    <span class="duration">30 min</span>
+                                </div>
+                                <div class="appointment-detail">
+                                    <img src="https://ui-avatars.com/api/?name=Emma+Wilson&background=ec4899&color=fff" alt="Emma Wilson">
+                                    <div>
+                                        <h4>Emma Wilson</h4>
+                                        <p>Cardiac Consultation</p>
+                                    </div>
+                                </div>
+                                <span class="appointment-status status-confirmed">Confirmed</span>
+                            </div>
+                            <div class="appointment-item">
+                                <div class="appointment-time">
+                                    <span class="time">10:00</span>
+                                    <span class="duration">45 min</span>
+                                </div>
+                                <div class="appointment-detail">
+                                    <img src="https://ui-avatars.com/api/?name=James+Lee&background=06b6d4&color=fff" alt="James Lee">
+                                    <div>
+                                        <h4>James Lee</h4>
+                                        <p>Echocardiogram</p>
+                                    </div>
+                                </div>
+                                <span class="appointment-status status-confirmed">Confirmed</span>
+                            </div>
+                            <div class="appointment-item">
+                                <div class="appointment-time">
+                                    <span class="time">11:30</span>
+                                    <span class="duration">30 min</span>
+                                </div>
+                                <div class="appointment-detail">
+                                    <img src="https://ui-avatars.com/api/?name=Maria+Garcia&background=f59e0b&color=fff" alt="Maria Garcia">
+                                    <div>
+                                        <h4>Maria Garcia</h4>
+                                        <p>Follow-up Checkup</p>
+                                    </div>
+                                </div>
+                                <span class="appointment-status status-pending">Pending</span>
+                            </div>
+                            <div class="appointment-item">
+                                <div class="appointment-time">
+                                    <span class="time">13:00</span>
+                                    <span class="duration">60 min</span>
+                                </div>
+                                <div class="appointment-detail">
+                                    <img src="https://ui-avatars.com/api/?name=Robert+Brown&background=8b5cf6&color=fff" alt="Robert Brown">
+                                    <div>
+                                        <h4>Robert Brown</h4>
+                                        <p>Stress Test</p>
+                                    </div>
+                                </div>
+                                <span class="appointment-status status-confirmed">Confirmed</span>
+                            </div>
+                            <div class="appointment-item">
+                                <div class="appointment-time">
+                                    <span class="time">14:30</span>
+                                    <span class="duration">30 min</span>
+                                </div>
+                                <div class="appointment-detail">
+                                    <img src="https://ui-avatars.com/api/?name=Linda+Martinez&background=ef4444&color=fff" alt="Linda Martinez">
+                                    <div>
+                                        <h4>Linda Martinez</h4>
+                                        <p>Medication Review</p>
+                                    </div>
+                                </div>
+                                <span class="appointment-status status-cancelled">Cancelled</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="patients-card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Recent Patients</h3>
+                                <p>Recently admitted patients</p>
+                            </div>
+                            <button class="btn-text">View All</button>
+                        </div>
+                        <div class="patients-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Patient</th>
+                                        <th>Department</th>
+                                        <th>Status</th>
+                                        <th>Last Visit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="patient-cell">
+                                                <img src="https://ui-avatars.com/api/?name=John+Doe&background=4f46e5&color=fff" alt="John Doe">
+                                                <div>
+                                                    <span class="patient-name">John Doe</span>
+                                                    <span class="patient-id">#PT-001</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Cardiology</td>
+                                        <td><span class="status-pill status-stable">Stable</span></td>
+                                        <td>Aug 1, 2026</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="patient-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Jane+Smith&background=ec4899&color=fff" alt="Jane Smith">
+                                                <div>
+                                                    <span class="patient-name">Jane Smith</span>
+                                                    <span class="patient-id">#PT-002</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Neurology</td>
+                                        <td><span class="status-pill status-recovering">Recovering</span></td>
+                                        <td>Jul 30, 2026</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="patient-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Mike+Davis&background=06b6d4&color=fff" alt="Mike Davis">
+                                                <div>
+                                                    <span class="patient-name">Mike Davis</span>
+                                                    <span class="patient-id">#PT-003</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Orthopedics</td>
+                                        <td><span class="status-pill status-critical">Critical</span></td>
+                                        <td>Aug 2, 2026</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="patient-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Sarah+Miller&background=f59e0b&color=fff" alt="Sarah Miller">
+                                                <div>
+                                                    <span class="patient-name">Sarah Miller</span>
+                                                    <span class="patient-id">#PT-004</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Pediatrics</td>
+                                        <td><span class="status-pill status-stable">Stable</span></td>
+                                        <td>Jul 28, 2026</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="patient-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Tom+Wilson&background=8b5cf6&color=fff" alt="Tom Wilson">
+                                                <div>
+                                                    <span class="patient-name">Tom Wilson</span>
+                                                    <span class="patient-id">#PT-005</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Oncology</td>
+                                        <td><span class="status-pill status-recovering">Recovering</span></td>
+                                        <td>Jul 25, 2026</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notifPanel">
+        <div class="notif-header">
+            <h3>Notifications</h3>
+            <button class="notif-close" id="notifClose">&times;</button>
+        </div>
+        <div class="notif-list">
+            <div class="notif-item notif-urgent">
+                <div class="notif-dot"></div>
+                <div>
+                    <p><strong>Critical Alert</strong></p>
+                    <p>Patient #4821 glucose level critical</p>
+                    <span>5 min ago</span>
+                </div>
+            </div>
+            <div class="notif-item">
+                <div class="notif-dot"></div>
+                <div>
+                    <p><strong>New Appointment</strong></p>
+                    <p>Robert Wilson scheduled at 3:00 PM</p>
+                    <span>1 hour ago</span>
+                </div>
+            </div>
+            <div class="notif-item">
+                <div class="notif-dot"></div>
+                <div>
+                    <p><strong>Lab Results</strong></p>
+                    <p>Blood panel results for Jane Smith</p>
+                    <span>2 hours ago</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
